@@ -1,0 +1,32 @@
+*&---------------------------------------------------------------------*
+*& Report ZTEST_VBAK_HANDLE
+*&---------------------------------------------------------------------*
+*&
+*&---------------------------------------------------------------------*
+REPORT ZTEST_VBAK_HANDLE.
+DATA :  IL_NAME TYPE ERNAM .
+DATA : IL_DATE TYPE AUDAT .
+DATA : IL_TIME  TYPE ERZET.
+DATA : LO_OBJECT TYPE REF TO ZINTER_CLASS_01.
+PARAMETERS: PINPUT TYPE VBELN_VA.
+CREATE OBJECT lo_object.
+CALL METHOD LO_OBJECT->DISPLAY
+  EXPORTING
+    INPUT       = PINPUT
+  IMPORTING
+    RECEIVEDATE = IL_DATE
+    NAME        = IL_NAME
+    TIME        = IL_TIME
+  EXCEPTIONS
+    WRONG_INPUT = 1
+    others      = 2
+        .
+IF SY-SUBRC <> 0.
+  MESSAGE E002(ZCLASS_MESSAGE).
+  ELSE.
+    WRITE : / IL_DATE,
+             / IL_NAME,
+              / IL_TIME.
+
+* Implement suitable error handling here
+ENDIF.
